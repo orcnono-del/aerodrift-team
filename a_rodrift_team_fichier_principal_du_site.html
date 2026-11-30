@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AéroDrift Team — RC Drift à Dissay (86)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Chakra Petch', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        asphalt: {
+                            950: '#09070d',
+                            900: '#120e1a',
+                            850: '#191424',
+                            800: '#231c33',
+                        },
+                        racing: {
+                            cyan: '#c084fc',
+                            amber: '#e9d5ff',
+                            crimson: '#d8b4fe',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #09070d;
+            color: #f5f3ff;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+        .asphalt-grid {
+            background-color: #100b18;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(192, 132, 252, 0.22), transparent 58%),
+                linear-gradient(to right, rgba(216, 180, 254, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(216, 180, 254, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 36px 36px, 36px 36px;
+        }
+        @keyframes roundBorderPulse {
+            0%, 100% {
+                border-color: rgba(216, 180, 254, 0.95);
+                box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.55), 0 0 16px rgba(192, 132, 252, 0.22);
+            }
+            50% {
+                border-color: rgba(192, 132, 252, 0.35);
+                box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.15), 0 0 4px rgba(192, 132, 252, 0.06);
+            }
+        }
+        .active-round-border {
+            animation: roundBorderPulse 2.2s ease-in-out infinite;
+        }
+        @keyframes sessionHighlightPulse {
+            0%, 100% {
+                border-color: rgba(216, 180, 254, 0.98);
+                box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.45), 0 0 22px rgba(192, 132, 252, 0.28);
+            }
+            50% {
+                border-color: rgba(192, 132, 252, 0.45);
+                box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.18), 0 0 8px rgba(192, 132, 252, 0.1);
+            }
+        }
+        .active-session-highlight {
+            animation: sessionHighlightPulse 2.2s ease-in-out infinite;
+        }
+        @keyframes socialFrameHighlight {
+            0%, 100% {
+                border-color: rgba(216, 180, 254, 0.98);
+                box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.55), 0 0 18px rgba(192, 132, 252, 0.35);
+            }
+            50% {
+                border-color: rgba(192, 132, 252, 0.45);
+                box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.2), 0 0 6px rgba(192, 132, 252, 0.12);
+            }
+        }
+        .social-icon-frame {
+            transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .social-icon-frame:hover,
+        .social-icon-frame:focus-visible {
+            transform: translateY(-1px) scale(1.05);
+            animation: socialFrameHighlight 1.35s ease-in-out infinite;
+        }
+        @keyframes heroBtnBorderPulse {
+            0%, 100% {
+                border-color: rgba(216, 180, 254, 0.98);
+                box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.55), 0 0 18px rgba(192, 132, 252, 0.35);
+            }
+            50% {
+                border-color: rgba(192, 132, 252, 0.45);
+                box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.2), 0 0 6px rgba(192, 132, 252, 0.12);
+            }
+        }
+        .hero-outline-btn {
+            border: 1px solid rgba(216, 180, 254, 0.55);
+            background-color: rgba(192, 132, 252, 0.16);
+            transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .hero-outline-btn:hover,
+        .hero-outline-btn:focus-visible {
+            transform: translateY(-1px);
+            background-color: rgba(192, 132, 252, 0.26);
+            animation: heroBtnBorderPulse 1.4s ease-in-out infinite;
+        }
+        .hero-solid-btn {
+            border: 1px solid rgba(216, 180, 254, 0.75);
+            background-color: #c084fc;
+            color: #09070d;
+            transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .hero-solid-btn:hover,
+        .hero-solid-btn:focus-visible {
+            transform: translateY(-1px);
+            background-color: #d8b4fe;
+            animation: heroBtnBorderPulse 1.4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-racing-cyan selection:text-asphalt-950">
+
+    <!-- Barre de navigation -->
+    <header class="sticky top-0 z-40 bg-asphalt-950/90 backdrop-blur-md border-b border-purple-300/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#accueil" class="flex items-center gap-3 group shrink-0">
+                <span class="font-display font-bold text-xl tracking-wide text-white uppercase">
+                    AéroDrift <span class="text-racing-cyan">Team</span>
+                </span>
+            </a>
+
+            <!-- Navigation bureau -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-purple-100/80">
+                <a href="#accueil" class="hover:text-racing-cyan transition-colors">Accueil</a>
+                <a href="#sessions" class="hover:text-racing-cyan transition-colors">Sessions</a>
+                <button
+                    type="button"
+                    onclick="openGalleryModal()"
+                    class="hover:text-racing-cyan transition-colors cursor-pointer"
+                >
+                    Galerie
+                </button>
+                <a href="#reglement" class="hover:text-racing-cyan transition-colors">Règlement</a>
+                <button
+                    type="button"
+                    onclick="openRegistrationModal()"
+                    class="hover:text-racing-cyan transition-colors cursor-pointer"
+                >
+                    Inscription
+                </button>
+                <a href="#contact" class="hover:text-racing-cyan transition-colors">Contact</a>
+                <button
+                    type="button"
+                    onclick="openLocationModal()"
+                    class="hover:text-racing-cyan transition-colors cursor-pointer"
+                >
+                    Où nous trouver
+                </button>
+            </nav>
+
+            <!-- Menu mobile -->
+            <div class="flex items-center gap-2.5 md:hidden">
+                <button
+                    type="button"
+                    id="mobile-menu-btn"
+                    onclick="toggleMobileMenu()"
+                    aria-label="Ouvrir le menu"
+                    class="p-2.5 rounded-xl bg-asphalt-900 border border-purple-300/20 text-purple-100 hover:border-purple-300/50 transition cursor-pointer"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu mobile déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-purple-300/15 bg-asphalt-950 px-4 py-3 space-y-1">
+            <a href="#accueil" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan">Accueil</a>
+            <a href="#sessions" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan">Sessions</a>
+            <button
+                type="button"
+                onclick="openGalleryModal()"
+                class="w-full text-left block px-3 py-2.5 rounded-xl text-sm text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan cursor-pointer"
+            >
+                Galerie
+            </button>
+            <a href="#reglement" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan">Règlement</a>
+            <button
+                type="button"
+                onclick="openRegistrationModal()"
+                class="w-full text-left block px-3 py-2.5 rounded-xl text-sm text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan cursor-pointer"
+            >
+                Inscription
+            </button>
+            <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan">Contact</a>
+            <button
+                type="button"
+                onclick="openLocationModal()"
+                class="w-full text-left block px-3 py-2.5 rounded-xl text-sm text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan cursor-pointer"
+            >
+                Où nous trouver
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section Accueil -->
+        <section id="accueil" class="asphalt-grid border-b border-purple-300/15 py-14 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-400/15 border border-purple-300/35 text-racing-cyan text-xs font-mono uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-racing-cyan animate-pulse"></span>
+                            Dissay (86) • Vendredi dès 20h45
+                        </div>
+
+                        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white leading-[1.05]">
+                            RC DRIFT A <span class="text-racing-cyan">dissay</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-purple-100/80 leading-relaxed max-w-2xl">
+                            AéroDrift Team rassemble les pilotes de RC Drift chaque vendredi à partir de <strong class="text-white">20h45</strong> à la <strong class="text-white">Maison des associations</strong> : roulages libres, travail de trajectoire, manches du Championnat et ambiance conviviale.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <button
+                                type="button"
+                                onclick="openRegistrationModal()"
+                                class="hero-solid-btn px-6 py-3.5 rounded-xl font-display font-bold text-sm uppercase tracking-wider cursor-pointer shadow-lg shadow-purple-400/20"
+                            >
+                                Inscription
+                            </button>
+                            <a
+                                href="#sessions"
+                                class="hero-outline-btn px-6 py-3.5 rounded-xl text-white hover:text-racing-cyan font-display font-semibold text-sm uppercase tracking-wider"
+                            >
+                                Voir les sessions
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Carte compte à rebours prochaine session -->
+                    <div class="lg:col-span-5 bg-asphalt-900/95 border border-purple-300/20 rounded-2xl p-6 shadow-2xl space-y-5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-mono uppercase text-racing-cyan">Prochain rendez-vous</span>
+                        </div>
+
+                        <div>
+                            <div id="next-session-title" class="font-display font-bold text-2xl text-white uppercase">
+                                Vendredi 4 Décembre 2026
+                            </div>
+                            <p id="next-session-subtitle" class="text-sm text-purple-200/75 mt-1">
+                                Session Libre • Dès 20h45
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-2.5 text-center">
+                            <div class="bg-asphalt-950 border border-purple-300/15 rounded-xl p-3">
+                                <div id="cd-days" class="font-mono font-bold text-2xl text-white">00</div>
+                                <div class="text-[11px] font-mono uppercase text-purple-200/70 mt-0.5">Jours</div>
+                            </div>
+                            <div class="bg-asphalt-950 border border-purple-300/15 rounded-xl p-3">
+                                <div id="cd-hours" class="font-mono font-bold text-2xl text-racing-cyan">00</div>
+                                <div class="text-[11px] font-mono uppercase text-purple-200/70 mt-0.5">Heures</div>
+                            </div>
+                            <div class="bg-asphalt-950 border border-purple-300/15 rounded-xl p-3">
+                                <div id="cd-minutes" class="font-mono font-bold text-2xl text-white">00</div>
+                                <div class="text-[11px] font-mono uppercase text-purple-200/70 mt-0.5">Min</div>
+                            </div>
+                            <div class="bg-asphalt-950 border border-purple-300/15 rounded-xl p-3">
+                                <div id="cd-seconds" class="font-mono font-bold text-2xl text-racing-amber">00</div>
+                                <div class="text-[11px] font-mono uppercase text-purple-200/70 mt-0.5">Sec</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Sessions & Championnat -->
+        <section id="sessions" class="py-16 sm:py-20 border-b border-purple-300/15">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="text-xs font-mono uppercase tracking-wider text-racing-cyan">Programme</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase text-white">
+                            Sessions &amp; Championnat
+                        </h2>
+                        <p class="text-sm sm:text-base text-purple-200/75 max-w-2xl">
+                            Roulages organisés le vendredi à partir de <strong class="text-white">20h45</strong> à la Maison des associations.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Programme Décembre 2026 (incrémentation automatique chaque vendredi jusqu'en 2100) -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 id="sessions-program-heading" class="font-display font-bold text-2xl uppercase text-white">
+                            Décembre 2026
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- 4 Décembre -->
+                        <article id="session-card-1" data-session-date="2026-12-04" class="session-schedule-card bg-asphalt-900 border border-purple-300/20 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-racing-cyan/50 transition">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="session-date-badge text-xs font-mono uppercase px-2.5 py-1 rounded-lg bg-purple-400/15 text-racing-cyan border border-purple-300/30">
+                                        4 Décembre 2026
+                                    </span>
+                                    <span class="text-xs font-mono text-purple-200/75">20h45 → ∞</span>
+                                </div>
+                                <h4 class="session-title-text font-display font-bold text-2xl text-white uppercase">Libre</h4>
+                                <p class="session-desc-text text-sm text-purple-100/80 leading-relaxed">
+                                    Roulage libre, réglage châssis et échanges entre membres.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 11 Décembre -->
+                        <article id="session-card-2" data-session-date="2026-12-11" class="session-schedule-card bg-asphalt-900 border border-purple-300/20 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-racing-cyan/50 transition">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="session-date-badge text-xs font-mono uppercase px-2.5 py-1 rounded-lg bg-purple-300/15 text-racing-amber border border-purple-300/30">
+                                        11 Décembre 2026
+                                    </span>
+                                    <span class="text-xs font-mono text-purple-200/75">20h45 → ∞</span>
+                                </div>
+                                <h4 class="session-title-text font-display font-bold text-2xl text-white uppercase">Ligne / Clip</h4>
+                                <p class="session-desc-text text-sm text-purple-100/80 leading-relaxed">
+                                    Travail ciblé sur la régularité de trajectoire, les zones de clip et respecter la ligne imposée.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 18 Décembre -->
+                        <article id="session-card-3" data-session-date="2026-12-18" class="session-schedule-card bg-asphalt-900 border border-purple-300/40 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-racing-cyan transition">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="session-date-badge text-xs font-mono uppercase px-2.5 py-1 rounded-lg bg-purple-400/20 text-racing-crimson border border-purple-300/40">
+                                        18 Décembre 2026
+                                    </span>
+                                    <span class="text-xs font-mono text-purple-200/75">20h45 → ∞</span>
+                                </div>
+                                <h4 class="session-title-text font-display font-bold text-2xl text-white uppercase">Finale de l'ADTC</h4>
+                                <p class="session-desc-text text-sm text-purple-100/80 leading-relaxed">
+                                    Dernière manche et clôture officielle de la saison avec confrontations serrées et remise des résultats.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Dates du Championnat -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-display font-bold text-2xl uppercase text-white">
+                            Dates du Championnat
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div id="championship-round-1" data-round-date="2026-02-27" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                            <div>
+                                <div class="font-mono text-xs uppercase text-racing-cyan">Manche 1</div>
+                                <div class="font-display font-bold text-lg text-white">27 février</div>
+                            </div>
+                            <span class="text-xs font-mono text-purple-200/75">Dès 20h45</span>
+                        </div>
+
+                        <div id="championship-round-2" data-round-date="2026-04-24" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                            <div>
+                                <div class="font-mono text-xs uppercase text-racing-cyan">Manche 2</div>
+                                <div class="font-display font-bold text-lg text-white">24 avril</div>
+                            </div>
+                            <span class="text-xs font-mono text-purple-200/75">Dès 20h45</span>
+                        </div>
+
+                        <div id="championship-round-3" data-round-date="2026-06-26" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                            <div>
+                                <div class="font-mono text-xs uppercase text-racing-cyan">Manche 3</div>
+                                <div class="font-display font-bold text-lg text-white">26 juin</div>
+                            </div>
+                            <span class="text-xs font-mono text-purple-200/75">Dès 20h45</span>
+                        </div>
+
+                        <div id="championship-round-4" data-round-date="2026-09-25" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                            <div>
+                                <div class="font-mono text-xs uppercase text-racing-cyan">Manche 4</div>
+                                <div class="font-display font-bold text-lg text-white">25 septembre</div>
+                            </div>
+                            <span class="text-xs font-mono text-purple-200/75">Dès 20h45</span>
+                        </div>
+
+                        <div id="championship-round-5" data-round-date="2026-11-27" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                            <div>
+                                <div class="font-mono text-xs uppercase text-racing-cyan">Manche 5</div>
+                                <div class="font-display font-bold text-lg text-white">27 novembre</div>
+                            </div>
+                            <span class="text-xs font-mono text-purple-200/75">Dès 20h45</span>
+                        </div>
+
+                        <div id="championship-round-6" data-round-date="2026-12-18" class="championship-round-card bg-asphalt-900/90 border border-purple-300/40 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                            <div>
+                                <div class="font-mono text-xs uppercase text-racing-crimson">Clôture</div>
+                                <div class="font-display font-bold text-lg text-white">18 décembre : Finale de l'ADTC</div>
+                            </div>
+                            <span class="text-xs font-mono text-purple-200/75">Dès 20h45</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Règlement (4 cartes) -->
+        <section id="reglement" class="py-16 sm:py-20 border-b border-purple-300/15 bg-asphalt-900/40">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="space-y-2">
+                    <span class="text-xs font-mono uppercase tracking-wider text-racing-cyan">Cadre &amp; Sécurité</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase text-white">
+                        Règlement
+                    </h2>
+                    <p class="text-sm sm:text-base text-purple-200/75 max-w-2xl">
+                        Quatre règles essentielles pour garantir des sessions fluides, respectueuses et sécurisées à Dissay.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Carte 1 -->
+                    <div class="bg-asphalt-900 border border-purple-300/20 rounded-2xl p-6 space-y-3">
+                        <div class="w-9 h-9 rounded-lg bg-purple-400/15 border border-purple-300/35 text-racing-cyan font-mono font-bold text-sm flex items-center justify-center">
+                            01
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white uppercase">Esprit &amp; Fair-Play</h3>
+                        <p class="text-sm text-purple-100/80 leading-relaxed">
+                            Respect mutuel sur et en dehors de la piste, entraide entre pilotes débutants et confirmés, et conduite maîtrisée en groupe.
+                        </p>
+                    </div>
+
+                    <!-- Carte 2 -->
+                    <div class="bg-asphalt-900 border border-purple-300/20 rounded-2xl p-6 space-y-3">
+                        <div class="w-9 h-9 rounded-lg bg-purple-400/15 border border-purple-300/35 text-racing-cyan font-mono font-bold text-sm flex items-center justify-center">
+                            02
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white uppercase">Sécurité &amp; Batteries</h3>
+                        <p class="text-sm text-purple-100/80 leading-relaxed">
+                            Utilisation obligatoire de sac de charge ignifugé pour les batteries LiPo, surveillance du matériel et circulation attentive.
+                        </p>
+                    </div>
+
+                    <!-- Carte 3 -->
+                    <div class="bg-asphalt-900 border border-purple-300/20 rounded-2xl p-6 space-y-3">
+                        <div class="w-9 h-9 rounded-lg bg-purple-400/15 border border-purple-300/35 text-racing-cyan font-mono font-bold text-sm flex items-center justify-center">
+                            03
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white uppercase">Sens &amp; Trajectoires</h3>
+                        <p class="text-sm text-purple-100/80 leading-relaxed">
+                            Respect strict du sens de roulage défini pour la session, vigilance lors des dépassements et récupération rapide des châssis.
+                        </p>
+                    </div>
+
+                    <!-- Carte 4 -->
+                    <div class="bg-asphalt-900 border border-purple-300/20 rounded-2xl p-6 space-y-3">
+                        <div class="w-9 h-9 rounded-lg bg-purple-400/15 border border-purple-300/35 text-racing-cyan font-mono font-bold text-sm flex items-center justify-center">
+                            04
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white uppercase">Propreté &amp; Lieux</h3>
+                        <p class="text-sm text-purple-100/80 leading-relaxed">
+                            Maintien de la salle propre, gestion des déchets et respect de la Maison des associations à Dissay lors de chaque soirée.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Contact -->
+        <section id="contact" class="py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="space-y-2">
+                    <span class="text-xs font-mono uppercase tracking-wider text-racing-cyan">Échanger avec l'équipe</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase text-white">
+                        Contact
+                    </h2>
+                    <p class="text-sm sm:text-base text-purple-200/75 max-w-2xl">
+                        n'hesiter pas à nous contacter sur nos reseaux ou par email pour plus d'informations
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Réseaux sociaux -->
+                    <div class="lg:col-span-5 bg-asphalt-900 border border-purple-300/20 rounded-2xl p-6 space-y-4">
+                        <h3 class="font-display font-bold text-2xl text-white uppercase">
+                            Réseaux Sociaux
+                        </h3>
+                        <p class="text-sm text-purple-100/80 leading-relaxed">
+                            Suivez les actualités, sessions et manches du club sur nos réseaux sociaux.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                            <a
+                                href="https://www.facebook.com/aerodriftteam"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Facebook AéroDrift Team"
+                                title="Facebook"
+                                class="social-icon-frame w-10 h-10 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center"
+                            >
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.8V22h3.3z" />
+                                </svg>
+                            </a>
+                            <a
+                                href="http://instagram.com/aerodrift_team"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Instagram AéroDrift Team"
+                                title="Instagram"
+                                class="social-icon-frame w-10 h-10 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center"
+                            >
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
+                                    <circle cx="12" cy="12" r="4" />
+                                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                                </svg>
+                            </a>
+                            <a
+                                href="https://www.tiktok.com/@aerodrifteam/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="TikTok AéroDrift Team"
+                                title="TikTok"
+                                class="social-icon-frame w-10 h-10 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center"
+                            >
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z" />
+                                </svg>
+                            </a>
+                            <a
+                                href="https://discord.gg/6WkddwzSNz"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Discord AéroDrift Team"
+                                title="Discord"
+                                class="social-icon-frame w-10 h-10 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center"
+                            >
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20.32 4.37a19.79 19.79 0 0 0-4.88-1.51.07.07 0 0 0-.08.04c-.21.37-.44.86-.6 1.24a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.61-1.24.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.51.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.05a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.29 1.22-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.92 1.79 8.17 1.79 12.05 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6.02-3.03.08.08 0 0 0 .03-.06c.5-5.17-.83-9.66-3.54-13.65a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.34-.95 2.42-2.15 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.34-.94 2.42-2.15 2.42z" />
+                                </svg>
+                            </a>
+                            <a
+                                href="https://www.youtube.com/c/A%C3%A9roDriftTeam"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="YouTube AéroDrift Team"
+                                title="YouTube"
+                                class="social-icon-frame w-10 h-10 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center"
+                            >
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire de contact -->
+                    <div class="lg:col-span-7 bg-asphalt-900 border border-purple-300/20 rounded-2xl p-6 space-y-6">
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="contact-name" class="block text-xs font-mono uppercase text-purple-100 mb-1.5">
+                                        Nom / Pseudo *
+                                    </label>
+                                    <input
+                                        id="contact-name"
+                                        type="text"
+                                        required
+                                        placeholder="Votre nom ou pseudo"
+                                        class="w-full h-11 px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-purple-300/20 text-white text-sm focus:outline-none focus:border-racing-cyan"
+                                    />
+                                </div>
+                                <div>
+                                    <label for="contact-email" class="block text-xs font-mono uppercase text-purple-100 mb-1.5">
+                                        Votre e-mail *
+                                    </label>
+                                    <input
+                                        id="contact-email"
+                                        type="email"
+                                        required
+                                        placeholder="vous@exemple.fr"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-purple-300/20 text-white text-sm focus:outline-none focus:border-racing-cyan"
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="contact-message" class="block text-xs font-mono uppercase text-purple-100 mb-1.5">
+                                    Message *
+                                </label>
+                                <textarea
+                                    id="contact-message"
+                                    rows="4"
+                                    required
+                                    class="w-full h-28 resize-none px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-purple-300/20 text-white text-sm leading-relaxed focus:outline-none focus:border-racing-cyan"
+                                >Bonjour l'équipe AéroDrift Team, je souhaiterais des informations sur les roulages du vendredi à partir de 20h45 jusqu'à pas d'heure à la Maison des associations, 166 rue de la Grève, 86130 Dissay.</textarea>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                                <span id="contact-feedback" class="text-xs font-mono text-racing-cyan"></span>
+                                <button
+                                    type="submit"
+                                    class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer"
+                                >
+                                    Envoyer le message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="border-t border-purple-300/15 bg-asphalt-950 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-purple-200/75">
+            <div class="font-display font-bold text-sm uppercase text-white">
+                AéroDrift <span class="text-racing-cyan">Team</span> • Dissay (86)
+            </div>
+            <div class="flex items-center gap-2">
+                <a
+                    href="https://www.facebook.com/aerodriftteam"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook AéroDrift Team"
+                    title="Facebook"
+                    class="social-icon-frame w-8 h-8 rounded-lg bg-asphalt-900 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center"
+                >
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.8V22h3.3z" />
+                    </svg>
+                </a>
+                <a
+                    href="http://instagram.com/aerodrift_team"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram AéroDrift Team"
+                    title="Instagram"
+                    class="social-icon-frame w-8 h-8 rounded-lg bg-asphalt-900 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                </a>
+                <a
+                    href="https://www.tiktok.com/@aerodrifteam/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok AéroDrift Team"
+                    title="TikTok"
+                    class="social-icon-frame w-8 h-8 rounded-lg bg-asphalt-900 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center"
+                >
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z" />
+                    </svg>
+                </a>
+                <a
+                    href="https://discord.gg/6WkddwzSNz"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Discord AéroDrift Team"
+                    title="Discord"
+                    class="social-icon-frame w-8 h-8 rounded-lg bg-asphalt-900 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center"
+                >
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.32 4.37a19.79 19.79 0 0 0-4.88-1.51.07.07 0 0 0-.08.04c-.21.37-.44.86-.6 1.24a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.61-1.24.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.51.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.05a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.29 1.22-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.92 1.79 8.17 1.79 12.05 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6.02-3.03.08.08 0 0 0 .03-.06c.5-5.17-.83-9.66-3.54-13.65a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.34-.95 2.42-2.15 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.34-.94 2.42-2.15 2.42z" />
+                    </svg>
+                </a>
+                <a
+                    href="https://www.youtube.com/c/A%C3%A9roDriftTeam"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube AéroDrift Team"
+                    title="YouTube"
+                    class="social-icon-frame w-8 h-8 rounded-lg bg-asphalt-900 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center"
+                >
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modale Inscription -->
+    <div
+        id="registration-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+    >
+        <div class="bg-asphalt-900 border border-purple-300/25 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between gap-3 border-b border-purple-300/15 pb-3">
+                <h3 id="modal-title" class="font-display font-bold text-2xl text-white uppercase">
+                    Inscription
+                </h3>
+                <button
+                    type="button"
+                    onclick="closeRegistrationModal()"
+                    aria-label="Fermer"
+                    class="p-2 rounded-lg text-purple-200/75 hover:text-white hover:bg-purple-400/15 transition cursor-pointer"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <form id="registration-form" onsubmit="handleRegistrationSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="reg-firstname" class="block text-xs font-mono uppercase text-purple-100 mb-1.5">
+                            Prénom *
+                        </label>
+                        <input
+                            id="reg-firstname"
+                            type="text"
+                            required
+                            placeholder="Prénom"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-purple-300/20 text-white text-sm focus:outline-none focus:border-racing-cyan"
+                        />
+                    </div>
+                    <div>
+                        <label for="reg-lastname" class="block text-xs font-mono uppercase text-purple-100 mb-1.5">
+                            Nom / Pseudo *
+                        </label>
+                        <input
+                            id="reg-lastname"
+                            type="text"
+                            required
+                            placeholder="Nom ou pseudo"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-purple-300/20 text-white text-sm focus:outline-none focus:border-racing-cyan"
+                        />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="reg-email" class="block text-xs font-mono uppercase text-purple-100 mb-1.5">
+                            E-mail *
+                        </label>
+                        <input
+                            id="reg-email"
+                            type="email"
+                            required
+                            placeholder="pilote@exemple.fr"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-purple-300/20 text-white text-sm focus:outline-none focus:border-racing-cyan"
+                        />
+                    </div>
+                    <div>
+                        <label for="reg-month" class="block text-xs font-mono uppercase text-purple-100 mb-1.5">
+                            Mois d'entrée (mois en cours) *
+                        </label>
+                        <select
+                            id="reg-month"
+                            disabled
+                            aria-readonly="true"
+                            onchange="updateProrataCalculation()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt-950/80 border border-purple-300/20 text-purple-200 text-sm focus:outline-none focus:border-racing-cyan cursor-not-allowed opacity-90"
+                        >
+                            <option value="mai">Mai</option>
+                            <option value="juin">Juin</option>
+                            <option value="juillet">Juillet</option>
+                            <option value="aout">Août</option>
+                            <option value="septembre">Septembre</option>
+                            <option value="octobre">Octobre</option>
+                            <option value="novembre">Novembre</option>
+                            <option value="decembre" selected>Décembre</option>
+                            <option value="janvier">Janvier</option>
+                            <option value="fevrier">Février</option>
+                            <option value="mars">Mars</option>
+                            <option value="avril">Avril</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Montant à régler synchronisé -->
+                <div class="bg-asphalt-950 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-mono uppercase text-purple-200/75">Montant à régler</div>
+                        <div id="modal-amount-detail" class="text-xs text-purple-200/75 mt-0.5">Entrée en Décembre (sur base de 35,00 €)</div>
+                    </div>
+                    <div id="modal-amount-value" class="font-display font-bold text-2xl text-racing-cyan">
+                        17,46 €
+                    </div>
+                </div>
+
+                <!-- Bloc Paiement PayPal avec l'adresse de l'association -->
+                <div class="bg-asphalt-950 border border-purple-300/35 rounded-xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-mono uppercase text-racing-cyan font-bold">
+                            Paiement PayPal
+                        </span>
+                        <button
+                            type="button"
+                            onclick="copyTextToClipboard('aerodriftteam@gmail.com', 'modal-paypal-copy-feedback')"
+                            class="px-2.5 py-1 rounded-lg bg-purple-400/15 hover:bg-purple-400/25 border border-purple-300/40 text-racing-cyan font-mono text-[11px] uppercase transition cursor-pointer"
+                        >
+                            Copier l'adresse
+                        </button>
+                    </div>
+                    <p class="text-xs text-purple-100/80 leading-relaxed">
+                        Envoyez votre règlement de <strong id="modal-paypal-amount" class="text-white">17,46 €</strong> via PayPal à l'adresse de l'association :
+                    </p>
+                    <div class="font-mono text-sm text-white bg-asphalt-900 border border-purple-300/20 rounded-lg px-3 py-2 select-all">
+                        aerodriftteam@gmail.com
+                    </div>
+                    <div class="pt-1">
+                        <a
+                            id="modal-paypal-btn"
+                            href="https://www.paypal.com/myaccount/transfer/send?recipient=aerodriftteam@gmail.com&amount=17.46&currencyCode=EUR"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition shadow-lg shadow-purple-400/25"
+                        >
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 2.79A.772.772 0 0 1 5.706 2.15h6.66c2.208 0 3.757.588 4.603 1.748.774 1.06 1.02 2.41.73 4.013-.513 2.838-2.067 4.868-4.618 6.036-1.08.494-2.346.744-3.763.744H7.71l-1.09 6.646a.641.641 0 0 1-.633.544h.089zM19.86 7.826c-.04.24-.087.484-.14.73-.787 3.666-3.237 5.88-7.283 6.584-.62.108-1.286.162-1.98.162H8.87l-1.158 7.058a.545.545 0 0 0 .538.633h3.285a.64.64 0 0 0 .632-.536l.026-.135.502-3.18.032-.175a.64.64 0 0 1 .632-.536h.398c2.578 0 4.596-1.047 5.185-4.075.246-1.265.119-2.32-.542-3.063-.206-.232-.464-.43-.77-.595z" />
+                            </svg>
+                            <span>Payer <span id="modal-paypal-btn-amount">17,46 €</span> avec PayPal</span>
+                        </a>
+                    </div>
+                    <div id="modal-paypal-copy-feedback" class="text-xs font-mono text-racing-cyan min-h-[1rem]"></div>
+                </div>
+
+                <div id="registration-feedback" class="text-xs font-mono text-racing-cyan"></div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button
+                        type="button"
+                        onclick="closeRegistrationModal()"
+                        class="px-4 py-2.5 rounded-xl bg-asphalt-950 hover:bg-purple-400/15 border border-purple-300/20 text-purple-100 text-sm font-medium transition cursor-pointer"
+                    >
+                        Fermer
+                    </button>
+                    <button
+                        type="submit"
+                        class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer"
+                    >
+                        Valider l'inscription
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Fenêtre Où nous trouver -->
+    <div
+        id="location-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="location-modal-title"
+    >
+        <div class="bg-asphalt-900 border border-purple-300/25 rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between gap-3 border-b border-purple-300/15 pb-3">
+                <div>
+                    <span class="text-xs font-mono uppercase text-racing-cyan">Géolocalisation &amp; Salle</span>
+                    <h3 id="location-modal-title" class="font-display font-bold text-2xl text-white uppercase">
+                        Où nous trouver
+                    </h3>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeLocationModal()"
+                    aria-label="Fermer"
+                    class="p-2 rounded-lg text-purple-200/75 hover:text-white hover:bg-purple-400/15 transition cursor-pointer"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <div class="space-y-2 text-sm text-purple-100/80">
+                <div class="font-display font-bold text-lg text-white">Maison des associations</div>
+                <div>166 rue de la Grève, 86130 Dissay</div>
+                <div class="text-xs font-mono text-purple-200/75">Vendredi à partir de 20h45</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="relative rounded-xl overflow-hidden border border-purple-300/20 bg-asphalt-950 h-56">
+                    <img
+                        id="location-room-photo"
+                        src="https://placehold.co/900x600/191424/e9d5ff?text=Maison+des+Associations%0A166+Rue+de+la+Greve%0A86130+Dissay"
+                        onerror="this.onerror=null;this.src='https://placehold.co/900x600/191424/e9d5ff?text=Maison+des+Associations%0A166+Rue+de+la+Greve%0A86130+Dissay';"
+                        alt="Photo de la salle — Maison des associations, 166 rue de la Grève, 86130 Dissay"
+                        class="w-full h-full object-cover"
+                    />
+                    <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/85 border border-purple-300/25 text-[11px] font-mono text-purple-100">
+                        Salle • Dissay (86)
+                    </div>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden border border-purple-300/20 bg-asphalt-950 h-56">
+                    <iframe
+                        id="dissay-maps-iframe"
+                        title="Carte Google Maps — Maison des associations, 166 Rue de la Grève, 86130 Dissay"
+                        src="https://maps.google.com/maps?q=Maison%20des%20associations,%20166%20Rue%20de%20la%20Gr%C3%A8ve,%2086130%20Dissay&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                        class="w-full h-full border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-purple-300/15">
+                <div class="flex flex-wrap items-center gap-4">
+                    <a
+                        href="https://www.google.com/search?q=salle+des+associations+dissay"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-xs font-mono text-purple-200/80 hover:text-racing-cyan hover:underline"
+                    >
+                        Recherche Google →
+                    </a>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeLocationModal()"
+                    class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer"
+                >
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Aperçu Galerie Photos & Vidéos -->
+    <div
+        id="media-preview-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="media-preview-title"
+    >
+        <div class="bg-asphalt-900 border border-purple-300/25 rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between gap-3 border-b border-purple-300/15 pb-3">
+                <div>
+                    <span id="media-preview-network" class="text-xs font-mono uppercase text-racing-cyan">Réseau</span>
+                    <h3 id="media-preview-title" class="font-display font-bold text-2xl text-white uppercase">
+                        Aperçu publication
+                    </h3>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeMediaPreviewModal()"
+                    aria-label="Fermer"
+                    class="p-2 rounded-lg text-purple-200/75 hover:text-white hover:bg-purple-400/15 transition cursor-pointer"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <div class="rounded-xl overflow-hidden border border-purple-300/20 bg-asphalt-950">
+                <img
+                    id="media-preview-image"
+                    src="https://placehold.co/1000x620/191424/e9d5ff?text=Apercu+Publication"
+                    alt="Aperçu de la publication repartagée"
+                    class="w-full h-64 sm:h-72 object-cover"
+                />
+            </div>
+
+            <p id="media-preview-desc" class="text-sm text-purple-100/80 leading-relaxed"></p>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-purple-300/15">
+                <a
+                    id="media-preview-external-link"
+                    href="https://www.tiktok.com/@aerodrifteam/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-xs font-mono text-racing-cyan hover:underline"
+                >
+                    Ouvrir sur le réseau ↗
+                </a>
+                <button
+                    type="button"
+                    onclick="closeMediaPreviewModal()"
+                    class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer"
+                >
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fenêtre modale Galerie Photos & Vidéos repartagées des réseaux -->
+    <div
+        id="gallery-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="gallery-modal-title"
+    >
+        <div class="bg-asphalt-900 border border-purple-300/25 rounded-2xl max-w-4xl w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between gap-3 border-b border-purple-300/15 pb-3">
+                <div>
+                    <span class="text-xs font-mono uppercase text-racing-cyan">Réseaux Sociaux • Repartages</span>
+                    <h3 id="gallery-modal-title" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase">
+                        Galerie Photos &amp; Vidéos
+                    </h3>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeGalleryModal()"
+                    aria-label="Fermer"
+                    class="p-2 rounded-lg text-purple-200/75 hover:text-white hover:bg-purple-400/15 transition cursor-pointer"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <p id="gallery-auto-status" class="text-xs sm:text-sm text-purple-200/75">
+                    Synchronisation automatique active avec vos réseaux • Retrouvez nos clips, battles et photos.
+                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button
+                        type="button"
+                        data-gallery-filter="all"
+                        onclick="filterSocialGallery('all')"
+                        class="gallery-filter-btn px-3.5 py-2 rounded-xl bg-racing-cyan text-asphalt-950 font-mono text-xs font-bold uppercase transition cursor-pointer"
+                    >
+                        Tout voir
+                    </button>
+                    <button
+                        type="button"
+                        data-gallery-filter="video"
+                        onclick="filterSocialGallery('video')"
+                        class="gallery-filter-btn px-3.5 py-2 rounded-xl bg-asphalt-950 hover:bg-purple-400/15 border border-purple-300/25 text-purple-100 font-mono text-xs uppercase transition cursor-pointer"
+                    >
+                        Vidéos
+                    </button>
+                    <button
+                        type="button"
+                        data-gallery-filter="photo"
+                        onclick="filterSocialGallery('photo')"
+                        class="gallery-filter-btn px-3.5 py-2 rounded-xl bg-asphalt-950 hover:bg-purple-400/15 border border-purple-300/25 text-purple-100 font-mono text-xs uppercase transition cursor-pointer"
+                    >
+                        Photos
+                    </button>
+                    <button
+                        type="button"
+                        data-gallery-filter="tiktok"
+                        onclick="filterSocialGallery('tiktok')"
+                        class="gallery-filter-btn px-3.5 py-2 rounded-xl bg-asphalt-950 hover:bg-purple-400/15 border border-purple-300/25 text-purple-100 font-mono text-xs uppercase transition cursor-pointer"
+                    >
+                        TikTok
+                    </button>
+                    <button
+                        type="button"
+                        data-gallery-filter="instagram"
+                        onclick="filterSocialGallery('instagram')"
+                        class="gallery-filter-btn px-3.5 py-2 rounded-xl bg-asphalt-950 hover:bg-purple-400/15 border border-purple-300/25 text-purple-100 font-mono text-xs uppercase transition cursor-pointer"
+                    >
+                        Instagram
+                    </button>
+                    <button
+                        type="button"
+                        data-gallery-filter="youtube"
+                        onclick="filterSocialGallery('youtube')"
+                        class="gallery-filter-btn px-3.5 py-2 rounded-xl bg-asphalt-900 hover:bg-purple-400/15 border border-purple-300/25 text-purple-100 font-mono text-xs uppercase transition cursor-pointer"
+                    >
+                        YouTube
+                    </button>
+                </div>
+            </div>
+
+            <div id="social-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <article
+                    data-media-type="video"
+                    data-network="tiktok"
+                    onclick="openMediaPreviewModal('TikTok', 'Clip Tandem & Ligne — Dissay', 'Extrait vidéo repartagé depuis @aerodrifteam : enchaînements en tandem et respect de la ligne de drift à la Maison des associations.', 'https://www.tiktok.com/@aerodrifteam/', 'https://placehold.co/1000x620/191424/e9d5ff?text=TikTok+%E2%80%A2+Tandem+RC+Drift')"
+                    class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group"
+                >
+                    <div class="relative h-40 overflow-hidden bg-asphalt-900">
+                        <img
+                            src="https://placehold.co/800x500/191424/e9d5ff?text=TikTok+%E2%80%A2+Tandem+RC+Drift"
+                            alt="Clip Tandem RC Drift sur TikTok"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                        />
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase text-racing-cyan">
+                            TikTok • Vidéo
+                        </span>
+                    </div>
+                    <div class="p-4 space-y-1.5">
+                        <h4 class="font-display font-bold text-lg text-white uppercase">Clip Tandem &amp; Ligne</h4>
+                        <p class="text-xs text-purple-200/75 leading-relaxed">
+                            Enchaînements en tandem et précision sur la ligne imposée.
+                        </p>
+                    </div>
+                </article>
+
+                <article
+                    data-media-type="photo"
+                    data-network="instagram"
+                    onclick="openMediaPreviewModal('Instagram', 'Parc Châssis & Prépa — @aerodrift_team', 'Photo repartagée depuis Instagram : alignement des châssis RC Drift, carrosseries et réglages avant la session du vendredi.', 'http://instagram.com/aerodrift_team', 'https://placehold.co/1000x620/231c33/c084fc?text=Instagram+%E2%80%A2+Chassis+RC')"
+                    class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group"
+                >
+                    <div class="relative h-40 overflow-hidden bg-asphalt-900">
+                        <img
+                            src="https://placehold.co/800x500/231c33/c084fc?text=Instagram+%E2%80%A2+Chassis+RC"
+                            alt="Photo des châssis RC Drift sur Instagram"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                        />
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase text-racing-amber">
+                            Instagram • Photo
+                        </span>
+                    </div>
+                    <div class="p-4 space-y-1.5">
+                        <h4 class="font-display font-bold text-lg text-white uppercase">Parc Châssis &amp; Prépa</h4>
+                        <p class="text-xs text-purple-200/75 leading-relaxed">
+                            Carrosseries et réglages des pilotes avant le roulage.
+                        </p>
+                    </div>
+                </article>
+
+                <article
+                    data-media-type="video"
+                    data-network="youtube"
+                    onclick="openMediaPreviewModal('YouTube', 'Aftermovie Manche ADTC — Dissay', 'Vidéo repartagée depuis la chaîne YouTube AéroDrift Team : moments forts, clips et battles du championnat.', 'https://www.youtube.com/c/A%C3%A9roDriftTeam', 'https://placehold.co/1000x620/120e1a/d8b4fe?text=YouTube+%E2%80%A2+Championnat+ADTC')"
+                    class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group"
+                >
+                    <div class="relative h-40 overflow-hidden bg-asphalt-900">
+                        <img
+                            src="https://placehold.co/800x500/120e1a/d8b4fe?text=YouTube+%E2%80%A2+Championnat+ADTC"
+                            alt="Vidéo du Championnat ADTC sur YouTube"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                        />
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase text-racing-crimson">
+                            YouTube • Vidéo
+                        </span>
+                    </div>
+                    <div class="p-4 space-y-1.5">
+                        <h4 class="font-display font-bold text-lg text-white uppercase">Aftermovie Manche ADTC</h4>
+                        <p class="text-xs text-purple-200/75 leading-relaxed">
+                            Résumé vidéo des passages et battles sur la piste.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-purple-300/15">
+                <div class="flex flex-wrap items-center gap-4 text-xs font-mono">
+                    <a href="https://www.tiktok.com/@aerodrifteam/" target="_blank" rel="noopener noreferrer" class="text-racing-cyan hover:underline">TikTok ↗</a>
+                    <a href="http://instagram.com/aerodrift_team" target="_blank" rel="noopener noreferrer" class="text-racing-cyan hover:underline">Instagram ↗</a>
+                    <a href="https://www.youtube.com/c/A%C3%A9roDriftTeam" target="_blank" rel="noopener noreferrer" class="text-racing-cyan hover:underline">YouTube ↗</a>
+                    <a href="https://www.facebook.com/aerodriftteam" target="_blank" rel="noopener noreferrer" class="text-racing-cyan hover:underline">Facebook ↗</a>
+                    <a href="https://discord.gg/6WkddwzSNz" target="_blank" rel="noopener noreferrer" class="text-racing-cyan hover:underline">Discord ↗</a>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeGalleryModal()"
+                    class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer"
+                >
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ANNUAL_FEE = 35.00;
+        const PRORATA_MONTHS = {
+            mai: { label: 'Mai', amount: Number((ANNUAL_FEE * (12 / 12)).toFixed(2)), monthsRemaining: 12 },
+            juin: { label: 'Juin', amount: Number((ANNUAL_FEE * (11 / 12)).toFixed(2)), monthsRemaining: 11 },
+            juillet: { label: 'Juillet', amount: Number((ANNUAL_FEE * (10 / 12)).toFixed(2)), monthsRemaining: 10 },
+            aout: { label: 'Août', amount: Number((ANNUAL_FEE * (9 / 12)).toFixed(2)), monthsRemaining: 9 },
+            septembre: { label: 'Septembre', amount: Number((ANNUAL_FEE * (8 / 12)).toFixed(2)), monthsRemaining: 8 },
+            octobre: { label: 'Octobre', amount: Number((ANNUAL_FEE * (7 / 12)).toFixed(2)), monthsRemaining: 7 },
+            novembre: { label: 'Novembre', amount: Number((ANNUAL_FEE * (6 / 12)).toFixed(2)), monthsRemaining: 6 },
+            decembre: { label: 'Décembre', amount: 17.46, monthsRemaining: 5 },
+            janvier: { label: 'Janvier', amount: Number((ANNUAL_FEE * (5 / 12)).toFixed(2)), monthsRemaining: 5 },
+            fevrier: { label: 'Février', amount: Number((ANNUAL_FEE * (4 / 12)).toFixed(2)), monthsRemaining: 4 },
+            mars: { label: 'Mars', amount: Number((ANNUAL_FEE * (3 / 12)).toFixed(2)), monthsRemaining: 3 },
+            avril: { label: 'Avril', amount: Number((ANNUAL_FEE * (2 / 12)).toFixed(2)), monthsRemaining: 2 }
+        };
+
+        function formatEuro(value) {
+            return value.toFixed(2).replace('.', ',') + ' €';
+        }
+
+        function getCurrentMonthKey() {
+            const monthIndexToKey = [
+                'janvier',
+                'fevrier',
+                'mars',
+                'avril',
+                'mai',
+                'juin',
+                'juillet',
+                'aout',
+                'septembre',
+                'octobre',
+                'novembre',
+                'decembre'
+            ];
+            const currentIndex = new Date().getMonth();
+            return monthIndexToKey[currentIndex] || 'decembre';
+        }
+
+        function syncCurrentMonthSelect() {
+            const modalSelectEl = document.getElementById('reg-month');
+            if (!modalSelectEl) return;
+            const currentKey = getCurrentMonthKey();
+            modalSelectEl.value = currentKey;
+            modalSelectEl.disabled = true;
+        }
+
+        function updateProrataCalculation() {
+            syncCurrentMonthSelect();
+            const modalSelectEl = document.getElementById('reg-month');
+            if (!modalSelectEl) return;
+
+            const key = getCurrentMonthKey();
+            modalSelectEl.value = key;
+            const info = PRORATA_MONTHS[key] || PRORATA_MONTHS.decembre;
+            const formattedAmount = formatEuro(info.amount);
+
+            const modalAmountVal = document.getElementById('modal-amount-value');
+            const modalAmountDetail = document.getElementById('modal-amount-detail');
+            const modalPaypalAmount = document.getElementById('modal-paypal-amount');
+            const modalPaypalBtnAmount = document.getElementById('modal-paypal-btn-amount');
+            const modalPaypalBtn = document.getElementById('modal-paypal-btn');
+
+            if (modalAmountVal) modalAmountVal.textContent = formattedAmount;
+            if (modalAmountDetail) {
+                modalAmountDetail.textContent = `Mois en cours : ${info.label} • Prorata ${info.monthsRemaining}/12 (base 35,00 €)`;
+            }
+            if (modalPaypalAmount) modalPaypalAmount.textContent = formattedAmount;
+            if (modalPaypalBtnAmount) modalPaypalBtnAmount.textContent = formattedAmount;
+            if (modalPaypalBtn) {
+                const numericAmount = info.amount.toFixed(2);
+                modalPaypalBtn.title = `Payer ${formattedAmount} avec PayPal`;
+                modalPaypalBtn.href = `https://www.paypal.com/myaccount/transfer/send?recipient=aerodriftteam@gmail.com&amount=${numericAmount}&currencyCode=EUR`;
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.add('hidden');
+        }
+
+        function openRegistrationModal() {
+            updateProrataCalculation();
+            const modal = document.getElementById('registration-modal');
+            const feedback = document.getElementById('registration-feedback');
+            if (feedback) feedback.textContent = '';
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            closeMobileMenu();
+        }
+
+        function closeRegistrationModal() {
+            const modal = document.getElementById('registration-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function openLocationModal() {
+            const modal = document.getElementById('location-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            closeMobileMenu();
+        }
+
+        function closeLocationModal() {
+            const modal = document.getElementById('location-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function openGalleryModal() {
+            const modal = document.getElementById('gallery-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            syncSocialGalleryAutomatically();
+            closeMobileMenu();
+        }
+
+        function closeGalleryModal() {
+            const modal = document.getElementById('gallery-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        let activeGalleryFilter = 'all';
+
+        function createSocialGalleryCardElement(item) {
+            const article = document.createElement('article');
+            article.setAttribute('data-media-type', item.mediaType || 'video');
+            article.setAttribute('data-network', item.network || 'youtube');
+            article.className = 'social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group';
+
+            const badgeColorClass =
+                item.network === 'instagram'
+                    ? 'text-racing-amber'
+                    : item.network === 'youtube'
+                        ? 'text-racing-crimson'
+                        : 'text-racing-cyan';
+
+            const networkLabel = item.networkLabel || (item.network ? item.network.charAt(0).toUpperCase() + item.network.slice(1) : 'Réseau');
+            const typeLabel = item.mediaType === 'photo' ? 'Photo' : 'Vidéo';
+
+            article.addEventListener('click', function () {
+                openMediaPreviewModal(
+                    networkLabel,
+                    item.title || 'Publication',
+                    item.description || '',
+                    item.url || 'https://www.youtube.com/c/A%C3%A9roDriftTeam',
+                    item.image || 'https://placehold.co/1000x620/191424/e9d5ff?text=Publication'
+                );
+            });
+
+            const previewBox = document.createElement('div');
+            previewBox.className = 'relative h-40 overflow-hidden bg-asphalt-900';
+
+            const img = document.createElement('img');
+            img.src = item.image || 'https://placehold.co/800x500/191424/e9d5ff?text=Publication';
+            img.alt = item.title || 'Publication repartagée';
+            img.className = 'w-full h-full object-cover group-hover:scale-105 transition duration-300';
+            img.onerror = function () {
+                this.onerror = null;
+                this.src = 'https://placehold.co/800x500/191424/e9d5ff?text=AeroDrift+Team';
+            };
+
+            const badge = document.createElement('span');
+            badge.className = `absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase ${badgeColorClass}`;
+            badge.textContent = `${networkLabel} • ${typeLabel}`;
+
+            previewBox.appendChild(img);
+            previewBox.appendChild(badge);
+
+            const body = document.createElement('div');
+            body.className = 'p-4 space-y-1.5';
+
+            const titleEl = document.createElement('h4');
+            titleEl.className = 'font-display font-bold text-lg text-white uppercase line-clamp-1';
+            titleEl.textContent = item.title || 'Publication';
+
+            const descEl = document.createElement('p');
+            descEl.className = 'text-xs text-purple-200/75 leading-relaxed line-clamp-2';
+            descEl.textContent = item.description || '';
+
+            body.appendChild(titleEl);
+            body.appendChild(descEl);
+
+            article.appendChild(previewBox);
+            article.appendChild(body);
+
+            return article;
+        }
+
+        async function fetchAutoYouTubePublications() {
+            const feedUrl = 'https://www.youtube.com/feeds/videos.xml?user=A%C3%A9roDriftTeam';
+            const endpoints = [
+                feedUrl,
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`
+            ];
+
+            for (const url of endpoints) {
+                try {
+                    const response = await fetch(url);
+                    if (!response.ok) continue;
+                    const xmlText = await response.text();
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(xmlText, 'application/xml');
+                    const entries = Array.from(doc.querySelectorAll('entry')).slice(0, 3);
+
+                    if (entries.length > 0) {
+                        return entries.map((entry) => {
+                            const title = entry.querySelector('title')?.textContent?.trim() || 'Vidéo YouTube AéroDrift Team';
+                            const videoId = entry.querySelector('videoId')?.textContent?.trim() || '';
+                            const linkHref = entry.querySelector('link')?.getAttribute('href') || 'https://www.youtube.com/c/A%C3%A9roDriftTeam';
+                            const thumbUrl = videoId
+                                ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+                                : 'https://placehold.co/1000x620/120e1a/d8b4fe?text=YouTube+%E2%80%A2+AeroDrift+Team';
+
+                            return {
+                                id: `yt-${videoId || title}`,
+                                mediaType: 'video',
+                                network: 'youtube',
+                                networkLabel: 'YouTube',
+                                title: title,
+                                description: 'Publication automatique depuis la chaîne YouTube officielle AéroDrift Team.',
+                                url: linkHref,
+                                image: thumbUrl
+                            };
+                        });
+                    }
+                } catch (err) {
+                    // Essaie la source suivante
+                }
+            }
+            return [];
+        }
+
+        async function syncSocialGalleryAutomatically() {
+            const grid = document.getElementById('social-gallery-grid');
+            const statusEl = document.getElementById('gallery-auto-status');
+            if (!grid) return;
+
+            try {
+                const defaultCards = Array.from(grid.querySelectorAll('.social-gallery-card[data-auto-item="true"]'));
+                const ytItems = await fetchAutoYouTubePublications();
+
+                if (ytItems.length > 0) {
+                    defaultCards.forEach((el) => el.remove());
+
+                    ytItems.forEach((item) => {
+                        const existing = grid.querySelector(`[data-auto-id="${CSS.escape(item.id)}"]`);
+                        if (!existing) {
+                            const card = createSocialGalleryCardElement(item);
+                            card.setAttribute('data-auto-item', 'true');
+                            card.setAttribute('data-auto-id', item.id);
+                            grid.prepend(card);
+                        }
+                    });
+
+                    const allCards = Array.from(grid.querySelectorAll('.social-gallery-card'));
+                    allCards.slice(6).forEach((extraCard) => extraCard.remove());
+
+                    if (statusEl) {
+                        statusEl.textContent = 'Mise à jour automatique active • Dernières vidéos YouTube synchronisées.';
+                    }
+                } else if (statusEl) {
+                    statusEl.textContent = 'Synchronisation automatique active • Aperçu des publications réseaux prêt.';
+                }
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.textContent = 'Synchronisation automatique active • Affichage des publications disponibles.';
+                }
+            } finally {
+                filterSocialGallery(activeGalleryFilter);
+            }
+        }
+
+        function filterSocialGallery(filterKey) {
+            activeGalleryFilter = filterKey || 'all';
+            const cards = Array.from(document.querySelectorAll('.social-gallery-card'));
+            const buttons = Array.from(document.querySelectorAll('.gallery-filter-btn'));
+
+            buttons.forEach((btn) => {
+                const isSelected = btn.getAttribute('data-gallery-filter') === activeGalleryFilter;
+                btn.className = isSelected
+                    ? 'gallery-filter-btn px-3.5 py-2 rounded-xl bg-racing-cyan text-asphalt-950 font-mono text-xs font-bold uppercase transition cursor-pointer'
+                    : 'gallery-filter-btn px-3.5 py-2 rounded-xl bg-asphalt-900 hover:bg-purple-400/15 border border-purple-300/25 text-purple-100 font-mono text-xs uppercase transition cursor-pointer';
+            });
+
+            cards.forEach((card) => {
+                const mediaType = card.getAttribute('data-media-type') || '';
+                const network = card.getAttribute('data-network') || '';
+                const shouldShow =
+                    activeGalleryFilter === 'all' ||
+                    mediaType === activeGalleryFilter ||
+                    network === activeGalleryFilter;
+                card.classList.toggle('hidden', !shouldShow);
+            });
+        }
+
+        function openMediaPreviewModal(network, title, description, externalUrl, imageUrl) {
+            const networkEl = document.getElementById('media-preview-network');
+            const titleEl = document.getElementById('media-preview-title');
+            const descEl = document.getElementById('media-preview-desc');
+            const linkEl = document.getElementById('media-preview-external-link');
+            const imgEl = document.getElementById('media-preview-image');
+            const modal = document.getElementById('media-preview-modal');
+
+            if (networkEl) networkEl.textContent = `Réseau • ${String(network || '').toUpperCase()}`;
+            if (titleEl) titleEl.textContent = title || 'Publication';
+            if (descEl) descEl.textContent = description || '';
+            if (linkEl && externalUrl) linkEl.href = externalUrl;
+            if (imgEl && imageUrl) {
+                imgEl.src = imageUrl;
+                imgEl.alt = title || 'Aperçu de la publication';
+            }
+
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeMediaPreviewModal() {
+            const modal = document.getElementById('media-preview-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function handleRegistrationSubmit(event) {
+            event.preventDefault();
+            const firstname = document.getElementById('reg-firstname')?.value.trim() || '';
+            const lastname = document.getElementById('reg-lastname')?.value.trim() || '';
+            const email = document.getElementById('reg-email')?.value.trim() || '';
+            const monthKey = getCurrentMonthKey();
+            const selectEl = document.getElementById('reg-month');
+            if (selectEl) selectEl.value = monthKey;
+
+            const info = PRORATA_MONTHS[monthKey] || PRORATA_MONTHS.decembre;
+            const amountText = formatEuro(info.amount);
+
+            const emailSubject = `Nouvelle inscription AéroDrift Team — ${firstname} ${lastname}`;
+            const emailBody =
+                `Bonjour l'équipe AéroDrift Team,\n\nUne nouvelle inscription vient d'être validée :\n` +
+                `- Prénom : ${firstname}\n` +
+                `- Nom / Pseudo : ${lastname}\n` +
+                `- E-mail pilote : ${email}\n` +
+                `- Mois d'entrée (mois en cours) : ${info.label}\n` +
+                `- Montant prorata à régler : ${amountText}\n` +
+                `- Destinataire PayPal : aerodriftteam@gmail.com\n`;
+            const mailtoUrl = `mailto:aerodriftteam@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+            const feedback = document.getElementById('registration-feedback');
+            if (feedback) {
+                feedback.innerHTML =
+                    `Envoi de l'alerte automatique vers <strong>aerodriftteam@gmail.com</strong> pour <strong>${firstname} ${lastname}</strong> (${info.label} — ${amountText})...`;
+            }
+
+            fetch('https://formsubmit.co/ajax/aerodriftteam@gmail.com', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    _subject: emailSubject,
+                    _captcha: 'false',
+                    prenom: firstname,
+                    nom_ou_pseudo: lastname,
+                    email_pilote: email,
+                    mois_entree: info.label,
+                    montant_prorata: amountText,
+                    destinataire_paypal: 'aerodriftteam@gmail.com',
+                    message: emailBody
+                })
+            })
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('Erreur réseau lors de l’envoi');
+                    }
+                    return response.json();
+                })
+                .then(function () {
+                    if (feedback) {
+                        feedback.innerHTML =
+                            `✓ Inscription enregistrée et e-mail automatique envoyé à <strong>aerodriftteam@gmail.com</strong> ` +
+                            `pour <strong>${firstname} ${lastname}</strong> (${amountText}).`;
+                    }
+                })
+                .catch(function () {
+                    if (feedback) {
+                        feedback.innerHTML =
+                            `Inscription préparée pour <strong>${firstname} ${lastname}</strong> (${info.label} — ${amountText}). ` +
+                            `Si l'envoi automatique est bloqué, <a href="${mailtoUrl}" class="underline hover:text-white">cliquez ici pour ouvrir l'e-mail</a>.`;
+                    }
+                });
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact-name')?.value.trim() || '';
+            const feedback = document.getElementById('contact-feedback');
+            if (feedback) {
+                feedback.textContent = `Message prêt pour AéroDrift Team (${name}). Vous pouvez aussi écrire directement à aerodriftteam@gmail.com.`;
+            }
+        }
+
+        function copyTextToClipboard(text, targetId) {
+            const feedbackEl = document.getElementById(targetId);
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                if (feedbackEl) {
+                    feedbackEl.textContent = `Copié : ${text}`;
+                }
+            } catch (err) {
+                if (feedbackEl) {
+                    feedbackEl.textContent = `Adresse : ${text}`;
+                }
+            }
+        }
+
+        function toLocalIsoDate(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatFrenchSessionDate(dateObj) {
+            const day = dateObj.getDate();
+            const month = dateObj.toLocaleDateString('fr-FR', { month: 'long' });
+            const capitalizedMonth = month.charAt(0).toUpperCase() + month.slice(1);
+            return `${day} ${capitalizedMonth} ${dateObj.getFullYear()}`;
+        }
+
+        function getNextFridaySessionDate(referenceDate) {
+            const now = referenceDate || new Date();
+            const dayOfWeek = now.getDay();
+            const daysUntilFriday = (5 - dayOfWeek + 7) % 7;
+
+            const candidate = new Date(
+                now.getFullYear(),
+                now.getMonth(),
+                now.getDate() + daysUntilFriday,
+                20,
+                45,
+                0,
+                0
+            );
+
+            if (daysUntilFriday === 0 && now >= candidate) {
+                candidate.setDate(candidate.getDate() + 7);
+            }
+            return candidate;
+        }
+
+        function getSessionDetailsForFriday(fridayDate) {
+            const year = Math.min(2100, Math.max(2026, fridayDate.getFullYear()));
+            const isoDay = toLocalIsoDate(fridayDate);
+
+            const dec1 = new Date(year, 11, 1);
+            const firstDecFriOffset = (5 - dec1.getDay() + 7) % 7;
+            const thirdDecFriday = new Date(year, 11, 1 + firstDecFriOffset + 14);
+            if (isoDay === toLocalIsoDate(thirdDecFriday)) {
+                return {
+                    title: "Finale de l'ADTC",
+                    shortLabel: "Finale de l'ADTC",
+                    description: "Dernière manche et clôture officielle de la saison avec confrontations serrées et remise des résultats.",
+                    badgeClass: 'bg-purple-400/20 text-racing-crimson border border-purple-300/40'
+                };
+            }
+
+            const championshipMonths = [
+                { month: 1, num: 1 },
+                { month: 3, num: 2 },
+                { month: 5, num: 3 },
+                { month: 8, num: 4 },
+                { month: 10, num: 5 }
+            ];
+            for (const entry of championshipMonths) {
+                const lastDayOfMonth = new Date(year, entry.month + 1, 0);
+                const backToFriday = (lastDayOfMonth.getDay() - 5 + 7) % 7;
+                const roundDate = new Date(year, entry.month, lastDayOfMonth.getDate() - backToFriday);
+                if (isoDay === toLocalIsoDate(roundDate)) {
+                    return {
+                        title: `Manche ${entry.num} • Championnat`,
+                        shortLabel: `Manche ${entry.num} du Championnat`,
+                        description: "Qualification solo sur la ligne imposée suivie des battles officielles du Championnat ADTC.",
+                        badgeClass: 'bg-purple-400/20 text-racing-crimson border border-purple-300/40'
+                    };
+                }
+            }
+
+            const anchorFriday = new Date(2026, 11, 4, 12, 0, 0, 0);
+            const currentNoon = new Date(fridayDate.getFullYear(), fridayDate.getMonth(), fridayDate.getDate(), 12, 0, 0, 0);
+            const weeksSinceAnchor = Math.round((currentNoon.getTime() - anchorFriday.getTime()) / (7 * 86400000));
+            const cycleIndex = ((weeksSinceAnchor % 3) + 3) % 3;
+
+            if (cycleIndex === 0) {
+                return {
+                    title: 'Libre',
+                    shortLabel: 'Session Libre',
+                    description: 'Roulage libre, réglage châssis et échanges entre membres.',
+                    badgeClass: 'bg-purple-400/15 text-racing-cyan border border-purple-300/30'
+                };
+            }
+            if (cycleIndex === 1) {
+                return {
+                    title: 'Ligne / Clip',
+                    shortLabel: 'Session Ligne / Clip',
+                    description: 'Travail ciblé sur la régularité de trajectoire, les zones de clip et respecter la ligne imposée.',
+                    badgeClass: 'bg-purple-300/15 text-racing-amber border border-purple-300/30'
+                };
+            }
+            return {
+                title: 'Battle',
+                shortLabel: 'Session Battle',
+                description: 'Travailler sur les battles et respecter la ligne imposée.',
+                badgeClass: 'bg-purple-400/15 text-racing-cyan border border-purple-300/35'
+            };
+        }
+
+        function updateAutoIncrementedSessionCards() {
+            try {
+                const now = new Date();
+                const firstFriday = getNextFridaySessionDate(now);
+                const maxDate2100 = new Date(2100, 11, 31, 23, 59, 59);
+
+                const dec2026Cutoff = new Date(2026, 11, 18, 20, 45, 0);
+                if (now < dec2026Cutoff) return;
+
+                const headingEl = document.getElementById('sessions-program-heading');
+                if (headingEl) {
+                    const monthTitle = firstFriday.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+                    headingEl.textContent = monthTitle.charAt(0).toUpperCase() + monthTitle.slice(1);
+                }
+
+                const cards = Array.from(document.querySelectorAll('.session-schedule-card'));
+                cards.forEach((card, index) => {
+                    const sessionFriday = new Date(
+                        firstFriday.getFullYear(),
+                        firstFriday.getMonth(),
+                        firstFriday.getDate() + index * 7,
+                        20,
+                        45,
+                        0,
+                        0
+                    );
+                    if (sessionFriday > maxDate2100) return;
+
+                    const info = getSessionDetailsForFriday(sessionFriday);
+                    card.setAttribute('data-session-date', toLocalIsoDate(sessionFriday));
+
+                    const badgeEl = card.querySelector('.session-date-badge');
+                    const titleEl = card.querySelector('.session-title-text');
+                    const descEl = card.querySelector('.session-desc-text');
+
+                    if (badgeEl) {
+                        badgeEl.textContent = formatFrenchSessionDate(sessionFriday);
+                        badgeEl.className = `session-date-badge text-xs font-mono uppercase px-2.5 py-1 rounded-lg ${info.badgeClass}`;
+                    }
+                    if (titleEl) titleEl.textContent = info.title;
+                    if (descEl) descEl.textContent = info.description;
+                });
+            } catch (err) {
+                // Ignore session schedule update errors
+            }
+        }
+
+        function syncChampionshipDatesForYear(targetYear) {
+            try {
+                const year = Math.min(2100, Math.max(2026, targetYear));
+                const roundsConfig = [
+                    { id: 'championship-round-1', month: 1, isFinale: false },
+                    { id: 'championship-round-2', month: 3, isFinale: false },
+                    { id: 'championship-round-3', month: 5, isFinale: false },
+                    { id: 'championship-round-4', month: 8, isFinale: false },
+                    { id: 'championship-round-5', month: 10, isFinale: false },
+                    { id: 'championship-round-6', month: 11, isFinale: true }
+                ];
+
+                roundsConfig.forEach((cfg) => {
+                    const cardEl = document.getElementById(cfg.id);
+                    if (!cardEl) return;
+
+                    let roundDate;
+                    if (cfg.isFinale) {
+                        const dec1 = new Date(year, 11, 1);
+                        const firstFriOffset = (5 - dec1.getDay() + 7) % 7;
+                        roundDate = new Date(year, 11, 1 + firstFriOffset + 14);
+                    } else {
+                        const lastDay = new Date(year, cfg.month + 1, 0);
+                        const backToFri = (lastDay.getDay() - 5 + 7) % 7;
+                        roundDate = new Date(year, cfg.month, lastDay.getDate() - backToFri);
+                    }
+
+                    cardEl.setAttribute('data-round-date', toLocalIsoDate(roundDate));
+                    const monthName = roundDate.toLocaleDateString('fr-FR', { month: 'long' });
+                    const dateTitleEl = cardEl.querySelector('.font-display');
+                    if (dateTitleEl) {
+                        dateTitleEl.textContent = cfg.isFinale
+                            ? `${roundDate.getDate()} ${monthName} : Finale de l'ADTC`
+                            : `${roundDate.getDate()} ${monthName}`;
+                    }
+                });
+            } catch (err) {
+                // Ignore championship date sync errors
+            }
+        }
+
+        function updateCountdown() {
+            try {
+                const now = new Date();
+                const candidate = getNextFridaySessionDate(now);
+
+                const diffMs = Math.max(0, candidate.getTime() - now.getTime());
+                const totalSeconds = Math.floor(diffMs / 1000);
+
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                const daysEl = document.getElementById('cd-days');
+                const hoursEl = document.getElementById('cd-hours');
+                const minutesEl = document.getElementById('cd-minutes');
+                const secondsEl = document.getElementById('cd-seconds');
+                const titleEl = document.getElementById('next-session-title');
+                const subtitleEl = document.getElementById('next-session-subtitle');
+
+                if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+                if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+                if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+                if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+
+                const formattedDate = candidate.toLocaleDateString('fr-FR', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+                const capitalizedDate = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+                const sessionInfo = getSessionDetailsForFriday(candidate);
+
+                if (titleEl) titleEl.textContent = capitalizedDate;
+                if (subtitleEl) {
+                    subtitleEl.textContent = `${sessionInfo.shortLabel} • Dès 20h45`;
+                }
+            } catch (err) {
+                // Ignore transient timer update errors
+            }
+        }
+
+        function highlightCurrentChampionshipRound() {
+            try {
+                const now = new Date();
+                const nextFriday = getNextFridaySessionDate(now);
+                syncChampionshipDatesForYear(nextFriday.getFullYear());
+
+                const cards = Array.from(document.querySelectorAll('.championship-round-card'));
+                if (!cards.length) return;
+
+                const todayIso = toLocalIsoDate(now);
+
+                let activeCard = cards.find((card) => {
+                    const d = card.getAttribute('data-round-date') || '';
+                    return d >= todayIso;
+                });
+
+                if (!activeCard && nextFriday.getFullYear() < 2100) {
+                    syncChampionshipDatesForYear(nextFriday.getFullYear() + 1);
+                    activeCard = cards[0];
+                } else if (!activeCard) {
+                    activeCard = cards[cards.length - 1];
+                }
+
+                cards.forEach((card) => {
+                    card.classList.toggle('active-round-border', card === activeCard);
+                });
+            } catch (err) {
+                // Ignore championship highlight errors
+            }
+        }
+
+        function highlightActiveSessionCard() {
+            try {
+                updateAutoIncrementedSessionCards();
+                const cards = Array.from(document.querySelectorAll('.session-schedule-card'));
+                if (!cards.length) return;
+
+                const now = new Date();
+                const todayIso = toLocalIsoDate(now);
+
+                const activeCard =
+                    cards.find((card) => {
+                        const sessionDate = card.getAttribute('data-session-date') || '';
+                        return sessionDate >= todayIso;
+                    }) || cards[cards.length - 1];
+
+                cards.forEach((card) => {
+                    card.classList.toggle('active-session-highlight', card === activeCard);
+                });
+            } catch (err) {
+                // Ignore session highlight errors
+            }
+        }
+
+        document.getElementById('registration-modal')?.addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeRegistrationModal();
+            }
+        });
+
+        document.getElementById('location-modal')?.addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeLocationModal();
+            }
+        });
+
+        document.getElementById('gallery-modal')?.addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeGalleryModal();
+            }
+        });
+
+        document.getElementById('media-preview-modal')?.addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeMediaPreviewModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeRegistrationModal();
+                closeLocationModal();
+                closeGalleryModal();
+                closeMediaPreviewModal();
+                closeMobileMenu();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', function () {
+            const roomPhotoEl = document.getElementById('location-room-photo');
+            if (roomPhotoEl) {
+                const localProbe = new Image();
+                localProbe.onload = function () {
+                    roomPhotoEl.src = 'unnamed_3.webp';
+                };
+                localProbe.src = 'unnamed_3.webp';
+            }
+
+            updateProrataCalculation();
+            highlightCurrentChampionshipRound();
+            highlightActiveSessionCard();
+            updateCountdown();
+            syncSocialGalleryAutomatically();
+            setInterval(function () {
+                updateCountdown();
+                highlightActiveSessionCard();
+                highlightCurrentChampionshipRound();
+            }, 1000);
+            setInterval(function () {
+                syncSocialGalleryAutomatically();
+            }, 15 * 60 * 1000);
+        });
+    </script>
+</body>
+</html>
