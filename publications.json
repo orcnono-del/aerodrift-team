@@ -1,16 +1,6 @@
 {
-  "updatedAt": "2026-11-30T16:07:00+01:00",
+  "updatedAt": "2026-11-30T16:46:49.349Z",
   "items": [
-    {
-      "id": "yt-aerodrift-latest-1",
-      "mediaType": "video",
-      "network": "youtube",
-      "networkLabel": "YouTube",
-      "title": "Aftermovie Manche ADTC — Dissay (86)",
-      "description": "Vidéo repartagée depuis la chaîne YouTube AéroDrift Team : passages, battles et ambiance de la session à la Maison des associations.",
-      "url": "https://www.youtube.com/c/A%C3%A9roDriftTeam",
-      "image": "https://placehold.co/1000x620/120e1a/d8b4fe?text=YouTube+%E2%80%A2+AeroDrift+Team"
-    },
     {
       "id": "tt-aerodrift-latest-1",
       "mediaType": "video",
